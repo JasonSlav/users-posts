@@ -5,10 +5,9 @@ import * as bcrypt from 'bcrypt';
 
 @Injectable()
 export class UsersService {
-  constructor(private prisma: PrismaService) {}
+  constructor(private prisma: PrismaService) { }
 
   async create(dto: CreateUserDto) {
-    // 1. cek email sudah ada
     const existing = await this.prisma.user.findUnique({
       where: { email: dto.email },
     });
@@ -17,10 +16,8 @@ export class UsersService {
       throw new ConflictException('Email already registered');
     }
 
-    // 2. hash password
     const hashedPassword = await bcrypt.hash(dto.password, 10);
 
-    // 3. create user
     const user = await this.prisma.user.create({
       data: {
         email: dto.email,
@@ -28,8 +25,11 @@ export class UsersService {
       },
     });
 
-    // 4. return tanpa password
     const { password, ...result } = user;
     return result;
+  }
+
+  async findByEmail(email: string) {
+    return this.prisma.user.findUnique({ where: { email } });
   }
 }
