@@ -1,98 +1,133 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
-
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
-
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+# Users & Posts REST API (NestJS + JWT)
 
 ## Description
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+This project is a RESTful API implementation built with NestJS. It includes:
 
-## Project setup
+- Modular architecture (Users, Auth, Posts)
+- JWT-based authentication
+- Database relationship between User and Post entities
+- Protected endpoints using JwtAuthGuard
+- End-to-End (E2E) testing with Jest & Supertest
+- Database integration using Prisma ORM
 
-```bash
-$ pnpm install
+This project was developed as part of an internship assignment to demonstrate an understanding of modular backend architecture and authentication flow implementation.
+
+---
+
+## Application Architecture
+
+### Modular Structure
+
+- **UsersModule** → User registration
+- **AuthModule** → Login & JWT Strategy
+- **PostsModule** → Post CRUD operations (protected routes)
+- **PrismaService** → Database integration layer
+
+### Database Relationship
+
 ```
 
-## Compile and run the project
+User (1) --- (N) Post
+
+````
+
+Each Post record contains an `authorId` that references the associated User.
+
+---
+
+## Authentication Flow
+
+1. The user registers an account
+2. The user logs in using email and password
+3. The server returns a JWT access token
+4. The token is used to access protected endpoints
+5. JwtAuthGuard validates the token before processing the request
+
+---
+
+## API Endpoints
+
+### Users
+- `POST /users` → Register a new user
+
+### Auth
+- `POST /auth/login` → Authenticate user and receive JWT
+
+### Posts (Protected)
+- `POST /posts` → Create a post
+- `GET /posts` → Retrieve all posts
+- `GET /posts/:id` → Retrieve a post by ID
+- `DELETE /posts/:id` → Delete a post
+
+All Post endpoints (except `GET /posts`) require a valid Bearer Token.
+
+---
+
+## 🛠 Tech Stack
+
+- NestJS
+- TypeScript
+- Prisma ORM
+- PostgreSQL / MySQL
+- Passport JWT
+- Jest
+- Supertest
+
+---
+
+## 🚀 How to Run the Project
+
+### 1. Install Dependencies
 
 ```bash
-# development
-$ pnpm run start
+npm install
+````
 
-# watch mode
-$ pnpm run start:dev
+### 2. Set Up Environment Variables
 
-# production mode
-$ pnpm run start:prod
+Create a `.env` file:
+
+```env
+DATABASE_URL="your_database_url"
+SECRET_KEY="your_secret_key"
 ```
 
-## Run tests
+### 3. Run Prisma Migration
 
 ```bash
-# unit tests
-$ pnpm run test
-
-# e2e tests
-$ pnpm run test:e2e
-
-# test coverage
-$ pnpm run test:cov
+npx prisma migrate dev
+npx prisma generate
 ```
 
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+### 4. Start the Server
 
 ```bash
-$ pnpm install -g @nestjs/mau
-$ mau deploy
+npm run start:dev
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+The server will run at:
 
-## Resources
+```
+http://localhost:3000
+```
 
-Check out a few resources that may come in handy when working with NestJS:
+---
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+## Learning Objectives
 
-## Support
+Through this project, the following competencies were developed:
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+* Implementation of modular architecture in NestJS
+* Integration of JWT-based authentication
+* Database relationship management using Prisma
+* Route protection using Guards
+* End-to-end backend flow validation
+* API testing with Supertest
 
-## Stay in touch
+---
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+## Notes
 
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+This project focuses exclusively on backend API development and does not include a frontend interface.
+All API testing was performed using Postman and automated E2E testing.
