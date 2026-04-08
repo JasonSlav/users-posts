@@ -1,0 +1,15 @@
+{
+  "name": "users-posts-monorepo",
+  "version": "1.0.0",
+  "description": "Users and Posts API with SvelteKit Frontend",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "dev": "pnpm -r --parallel run dev",
+    "build": "pnpm -r --parallel run build",
+    "start:dev": "pnpm -r --parallel run start:dev",
+    "lint": "pnpm -r --parallel run lint",
+    "format": "pnpm -r --parallel run format",
+    "test": "pnpm -r --parallel run test"
+  }
+}
